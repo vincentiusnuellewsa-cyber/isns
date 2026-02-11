@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valentine: Satu Pertanyaan 💘</title>
+  <style>
+    :root{
+      --bg1:#fff1f7;
+      --bg2:#ffd6e6;
+      --bg3:#ff9fc2;
+      --ink:#2a1230;
+      --muted:#6a2d55;
+      --card: rgba(255,255,255,.82);
+      --stroke: rgba(255,105,165,.22);
+      --accent:#ff2f7d;
+      --accent2:#ff5da2;
+      --shadow: 0 24px 70px rgba(80, 6, 45, .16);
+      --ring: 0 0 0 6px rgba(255,47,125,.14);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--ink);
+      overflow:hidden;
+      background:
+        radial-gradient(900px 600px at 20% 15%, rgba(255,255,255,.75), transparent 60%),
+        radial-gradient(700px 520px at 85% 85%, rgba(255,255,255,.55), transparent 62%),
+        linear-gradient(145deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+    }
+
+    /* Soft heart pattern (elegan, tapi tetap jelas) */
+    .pattern{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.25;
+      background-size: 140px 140px;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cdefs%3E%3Cfilter id='ds'%3E%3CfeDropShadow dx='0' dy='1' stdDeviation='1' flood-color='%23ffffff' flood-opacity='.8'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23ds)' d='M70 110 C22 78, 28 42, 54 38 C63 36, 68 40, 70 45 C72 40, 77 36, 86 38 C112 42, 118 78, 70 110 Z' fill='%23ff2f7d' fill-opacity='.55' stroke='%23ffffff' stroke-opacity='.9' stroke-width='5'/%3E%3C/svg%3E");
+      transform: translateZ(0);
+      animation: floaty 10s ease-in-out infinite;
+      mix-blend-mode: soft-light;
+    }
+    @keyframes floaty{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(12px); }
+    }
+
+    .card{
+      width:min(620px, 92vw);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      padding: 24px 22px 20px;
+      position:relative;
+      overflow:hidden;
+      animation: pop .35s ease-out;
+    }
+    @keyframes pop{
+      from{ transform: translateY(10px) scale(.985); opacity:.75; }
+      to{ transform: translateY(0) scale(1); opacity:1; }
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 12px;
+      border-radius:999px;
+      background: rgba(255,47,125,.08);
+      border: 1px solid rgba(255,47,125,.20);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing:.2px;
+    }
+
+    h1{
+      margin: 14px 0 10px;
+      font-size: 30px;
+      line-height: 1.08;
+      letter-spacing:.2px;
+    }
+    .name{
+      color: var(--accent);
+      font-weight: 900;
+      text-shadow: 0 10px 30px rgba(255,47,125,.20);
+    }
+
+    p{
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    .field{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin: 14px 0 12px;
+      padding: 12px 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(255,47,125,.18);
+      box-shadow: 0 14px 34px rgba(255,47,125,.08);
+    }
+    .field input{
+      width:100%;
+      border:0;
+      outline:0;
+      background:transparent;
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top: 14px;
+      min-height: 56px;
+      position:relative;
+    }
+    button, a.btn{
+      border:0;
+      cursor:pointer;
+      padding:14px 18px;
+      border-radius: 16px;
+      font-weight: 900;
+      font-size: 15px;
+      transition: transform .12s ease, filter .12s ease, box-shadow .12s ease, opacity .12s ease;
+      user-select:none;
+      touch-action: manipulation;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+    }
+    .yes{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:white;
+      box-shadow: 0 16px 38px rgba(255,47,125,.22);
+    }
+    .yes:hover{ transform: translateY(-1px) scale(1.01); filter: brightness(1.03); }
+
+    .no{
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(0,0,0,.08);
+      color: var(--ink);
+      box-shadow: 0 14px 34px rgba(0,0,0,.08);
+      position:relative;
+    }
+
+    .wa{
+      background: linear-gradient(135deg, #1fd165, #16b457);
+      color: #062012;
+      box-shadow: 0 16px 38px rgba(0,0,0,.12);
+    }
+    .wa:hover{ transform: translateY(-1px) scale(1.01); filter: brightness(1.02); }
+
+    .sub{
+      margin-top: 14px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      font-size: 12.5px;
+      color: rgba(106,45,85,.9);
+    }
+
+    .toast{
+      position:fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(620px, 92vw);
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(255,47,125,.18);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 55px rgba(80,6,45,.18);
+      display:none;
+    }
+    .toast.show{ display:block; animation: toastPop .18s ease-out; }
+    @keyframes toastPop{
+      from{ transform: translateX(-50%) translateY(8px); opacity:.65; }
+      to{ transform: translateX(-50%) translateY(0); opacity:1; }
+    }
+
+    .confetti{
+      position:fixed;
+      width:10px; height:14px;
+      top:-20px;
+      left:0;
+      border-radius:2px;
+      opacity:.95;
+      pointer-events:none;
+      animation: fall linear forwards;
+    }
+    @keyframes fall{
+      to{ transform: translateY(110vh) rotate(720deg); }
+    }
+
+    .heart-pop{
+      position:fixed;
+      font-size: 22px;
+      pointer-events:none;
+      opacity:.95;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.14));
+      animation: popHeart 1.2s ease-out forwards;
+    }
+    @keyframes popHeart{
+      0%{ transform: translateY(0) scale(.9); opacity:0; }
+      15%{ opacity:1; }
+      100%{ transform: translateY(-120px) scale(1.4); opacity:0; }
+    }
+
+    .hidden{ display:none !important; }
+  </style>
+</head>
+
+<body>
+  <div class="pattern"></div>
+
+  <main class="card" id="card">
+    <div class="badge">💌 satu pertanyaan penting (tanpa tekanan… dikit)</div>
+
+    <h1>Hai, <span class="name" id="namePreview">kamu</span> 😳💘</h1>
+
+    <p id="mainText">
+      Aku mau jujur. Aku suka kamu. Bukan yang lewat doang.  
+      Kalau kamu nyaman… mau nggak kita jalan bareng dan coba kenal lebih serius? 🫶
+    </p>
+
+    <div class="field" title="Biar kamu yang isi namamu sendiri">
+      🩷
+      <input id="nameInput" maxlength="30" placeholder="Tulis nama kamu di sini…" />
+    </div>
+
+    <div class="actions" id="actions">
+      <button class="yes" id="btnYes">Mau 💗</button>
+      <button class="no" id="btnNo">Temenan aja 😅</button>
+
+      <!-- muncul setelah YES -->
+      <a class="btn wa hidden" id="btnWA" href="#" target="_blank" rel="noopener">
+        Chat di WhatsApp 💬
+      </a>
+    </div>
+
+    <div class="sub">
+      <span>Catatan: tombol “Temenan aja” itu… suka gelisah.</span>
+      <span>valentine, tapi elegan. santai.</span>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Nomor WA (format wa.me harus TANPA plus)
+    const WA_NUMBER = "6288973770036";
+
+    const nameInput = document.getElementById("nameInput");
+    const namePreview = document.getElementById("namePreview");
+    const btnYes = document.getElementById("btnYes");
+    const btnNo = document.getElementById("btnNo");
+    const btnWA = document.getElementById("btnWA");
+    const actions = document.getElementById("actions");
+    const toast = document.getElementById("toast");
+
+    let dodges = 0;
+    let accepted = false;
+
+    function showToast(html){
+      toast.innerHTML = html;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(()=>toast.classList.remove("show"), 3200);
+    }
+
+    function safeName(){
+      const v = (nameInput.value || "").trim();
+      return v.length ? v : "kamu";
+    }
+
+    nameInput.addEventListener("input", () => {
+      namePreview.textContent = safeName();
+    });
+
+    function popHeart(x,y){
+      const hearts = ["💗","💖","💘","🩷","💝","❤️"];
+      const h = document.createElement("div");
+      h.className = "heart-pop";
+      h.textContent = hearts[(Math.random()*hearts.length)|0];
+      h.style.left = x + "px";
+      h.style.top  = y + "px";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 1400);
+    }
+
+    function launchConfetti(){
+      const colors = ["#ff2f7d","#ff5da2","#ffd1e6","#ffffff","#ff9bc1","#ff4f8f"];
+      for(let i=0;i<110;i++){
+        const el = document.createElement("div");
+        el.className = "confetti";
+        el.style.left = Math.random()*100 + "vw";
+        el.style.background = colors[(Math.random()*colors.length)|0];
+        el.style.width = (7 + Math.random()*7) + "px";
+        el.style.height = (9 + Math.random()*12) + "px";
+        el.style.animationDuration = (2.6 + Math.random()*2.3) + "s";
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(), 6500);
+      }
+    }
+
+    function buildWAUrl(){
+      const nm = safeName();
+      const text =
+        `Hai, aku ${nm} 😳\n` +
+        `Aku klik "Mau" 💗\n` +
+        `Kita atur jalan kapan?`;
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function accept(e){
+      if (accepted) return;
+      accepted = true;
+
+      const x = e?.clientX ?? (window.innerWidth/2);
+      const y = e?.clientY ?? (window.innerHeight/2);
+
+      launchConfetti();
+      popHeart(x,y);
+
+      btnWA.href = buildWAUrl();
+      btnWA.classList.remove("hidden");
+
+      // Kunci tombol yang nggak perlu
+      btnYes.disabled = true;
+      btnYes.style.opacity = 0.85;
+
+      // Hilangkan tombol NO biar gak “garing”
+      btnNo.classList.add("hidden");
+
+      showToast(`<b>Oke 😭💘</b> Mantap. Sekarang klik <b>Chat di WhatsApp</b> ya.`);
+    }
+
+    btnYes.addEventListener("click", accept);
+
+    // Tombol NO: kabur/pindah, dan kalau kepencet pun dia hilang
+    function dodgeNo(){
+      if (accepted) return;
+
+      dodges++;
+
+      const maxX = actions.clientWidth - btnNo.offsetWidth;
+      const maxY = 34;
+
+      const x = Math.max(0, Math.min(maxX, Math.random()*maxX));
+      const y = (Math.random()*maxY) - 12;
+
+      btnNo.style.position = "relative";
+      btnNo.style.left = x + "px";
+      btnNo.style.top  = y + "px";
+
+      const lines = [
+        "Temenan aja? kok cepet nyerah 😅",
+        "Tombol itu lagi cardio, sabar.",
+        "Coba yang pink. Itu lebih masuk akal 💗",
+        "Aku pura-pura ga liat pilihan itu 😌"
+      ];
+      showToast(lines[(dodges-1) % lines.length]);
+
+      // Setelah beberapa kali, tombolnya beneran ilang
+      if (dodges >= 6){
+        btnNo.classList.add("hidden");
+        showToast("Oke, pilihan itu aku pensiunkan 😇");
+      }
+    }
+
+    btnNo.addEventListener("mouseenter", dodgeNo);
+    btnNo.addEventListener("touchstart", (e)=>{ e.preventDefault(); dodgeNo(); }, {passive:false});
+
+    btnNo.addEventListener("click", (e)=>{
+      e.preventDefault();
+      dodgeNo();
+    });
+
+    // Bonus: klik random munculin hearts biar hidup
+    document.addEventListener("click", (e)=>{
+      if (e.target.tagName.toLowerCase() === "input") return;
+      if (Math.random() < 0.25) popHeart(e.clientX, e.clientY);
+    });
+  </script>
+</body>
+</html>
